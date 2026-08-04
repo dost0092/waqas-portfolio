@@ -665,13 +665,18 @@ section,
   line-height: 0;
 }
 
-.stats .stats-item .purecounter {
+.stats .stats-item .purecounter,
+.stats .stats-item .stat-number {
   color: var(--heading-color);
   font-size: 48px;
   line-height: 40px;
   display: block;
   font-weight: 700;
   margin-left: 60px;
+}
+
+.stats .stats-item .purecounter::after {
+  content: "+";
 }
 
 .stats .stats-item p {
@@ -722,39 +727,95 @@ section,
 /*--------------------------------------------------------------
 # Resume Section
 --------------------------------------------------------------*/
-resume .resume-item {
-  padding: 20px 0;
-}
-.resume .resume-item h4 {
-  font-size: 18px;
+.resume .resume-title {
+  font-size: 26px;
   font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  color: var(--heading-color);
 }
-.resume .resume-item h4 span {
+
+.resume .resume-item {
+  padding: 0 0 20px 20px;
+  margin-top: -2px;
+  border-left: 2px solid var(--accent-color);
+  position: relative;
+}
+
+.resume .resume-item h4 {
+  line-height: 18px;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+  margin-bottom: 10px;
+}
+
+.resume .resume-item h5 {
+  font-size: 16px;
+  background: color-mix(in srgb, var(--default-color), transparent 92%);
+  padding: 5px 15px;
+  display: inline-block;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.resume .resume-item ul {
+  padding-left: 20px;
+}
+
+.resume .resume-item ul li {
+  padding-bottom: 10px;
+}
+
+.resume .resume-item:last-child {
+  padding-bottom: 0;
+}
+
+.resume .resume-item::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50px;
+  left: -9px;
+  top: 0;
+  background: var(--background-color);
+  border: 2px solid var(--accent-color);
+}
+
+/* Skill categories (content layout within existing skills section) */
+.skills .skill-category {
+  margin-bottom: 1.25rem;
+}
+
+.skills .skill-category h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--heading-color);
+}
+
+.skills .skill-category p {
+  margin-bottom: 0;
   font-size: 14px;
-  font-weight: 400;
-  color: color-mix(in srgb, var(--default-color), transparent 50%);
+  color: color-mix(in srgb, var(--default-color), transparent 25%);
 }
-.resume .resume-item h4 span::before {
-  content: "";
+
+/* Hero supporting line */
+.hero .hero-tagline {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  max-width: 640px;
+  opacity: 0.9;
+}
+
+.hero .hero-stack {
   display: inline-block;
-  width: 8px;
-  height: 8px;
-  background-color: var(--accent-color);
-  border-radius: 50%;
-  margin-right: 10px;
-}
-.resume .resume-item h4 span::after {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background-color: var(--accent-color);
-  border-radius: 50%;
-  margin-left: 10px;
-}
-.resume .resume-item h4 span::before,
-.resume .resume-item h4 span::after {
-  vertical-align: middle;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  opacity: 0.8;
 }
 
 /*--------------------------------------------------------------
@@ -1255,7 +1316,12 @@ resume .resume-item {
 }
 
 
-.iframe-cv {
+/* Resume section */
+#resume {
+  min-height: auto;
+}
+
+#resume .iframe-cv {
   width: 100%;
   height: 100vh;
   min-height: 600px;
@@ -1264,28 +1330,6 @@ resume .resume-item {
   padding: 0;
   display: block;
   background: #f8f9fa;
-}
-
-/* Resume section takes full height */
-#resume {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-#resume .container {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-#resume .row {
-  flex: 1;
-  margin: 0;
-}
-
-#resume .col-12 {
-  padding: 0;
 }
 
 /* Responsive adjustments */
