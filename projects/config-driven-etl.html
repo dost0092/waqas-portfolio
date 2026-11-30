@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Config-Driven ETL Framework · Waqas Dost</title>
+  <meta name="description" content="A YAML-driven ingestion framework, with shared connectors for auth, pagination and retries and dynamic schema normalization, replacing one-off scripts per city.">
+  <link rel="canonical" href="https://dost0092.github.io/waqas-portfolio/projects/config-driven-etl.html">
+  <meta name="author" content="Waqas Dost">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1916" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Waqas Dost">
+  <meta property="og:title" content="Config-Driven ETL Framework · Waqas Dost">
+  <meta property="og:description" content="A YAML-driven ingestion framework, with shared connectors for auth, pagination and retries and dynamic schema normalization, replacing one-off scripts per city.">
+  <meta property="og:url" content="https://dost0092.github.io/waqas-portfolio/projects/config-driven-etl.html">
+  <meta property="og:image" content="https://dost0092.github.io/waqas-portfolio/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Waqas Dost, Data Engineer and AI Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Config-Driven ETL Framework · Waqas Dost">
+  <meta name="twitter:description" content="A YAML-driven ingestion framework, with shared connectors for auth, pagination and retries and dynamic schema normalization, replacing one-off scripts per city.">
+  <meta name="twitter:image" content="https://dost0092.github.io/waqas-portfolio/assets/img/og-image.png">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add("js");
+      try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") d.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <nav class="wrap" aria-label="Primary">
+    <a class="brand" href="../">Waqas Dost</a>
+    <div class="nav-right">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../#work">Work</a></li>
+        <li><a href="../#research">Interests</a></li>
+        <li><a href="../#experience">Experience</a></li>
+        <li><a href="../#education">Education</a></li>
+        <li><a href="../#writing">Writing</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark theme" aria-pressed="false"><svg class="i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+    </div>
+  </nav>
+</header>
+<main id="main" class="article">
+  <article class="wrap">
+    <p class="breadcrumb"><a href="../#work">← Featured work</a></p>
+    <header class="article-header">
+      <h1>Config-Driven ETL Framework</h1>
+      <p class="lede">A YAML-driven ingestion framework, with shared connectors for auth, pagination and retries and dynamic schema normalization, replacing one-off scripts per city.</p>
+      <dl class="fact-row"><div><dt>Result</dt><dd>~70% less effort</dd></div><div><dt>Scale</dt><dd>100+ cities</dd></div><div><dt>Stack</dt><dd>Python · YAML</dd></div></dl>
+    </header>
+
+    <section aria-labelledby="s-problem"><h2 id="s-problem">Problem</h2>
+<p>Every new city source used to mean another custom script: its own auth, pagination, retry logic and field mapping. With 100+ cities, that approach made onboarding slow and maintenance expensive.</p>
+    </section>
+    <section aria-labelledby="s-role"><h2 id="s-role">My role</h2>
+<p>I designed the framework: the configuration format, the reusable connectors and the normalization layer.</p>
+<!-- TODO: confirm scope and timeframe; mention who else used the framework. -->
+    </section>
+    <section aria-labelledby="s-approach"><h2 id="s-approach">Approach</h2>
+<ul>
+<li><strong>YAML configuration</strong> per source describes endpoints, auth, pagination and transforms.</li>
+<li><strong>Reusable connectors</strong> implement OAuth/JWT authentication, pagination and retry mechanisms once.</li>
+<li><strong>Dynamic schema normalization</strong> maps heterogeneous municipal APIs to a common shape.</li>
+<li>The design favours <strong>configuration over one-off scripts</strong>, so adding a city is mostly writing a config file.</li>
+</ul>
+      <figure class="figure">
+        <div class="diagram"><svg viewBox="0 0 360 390" width="360" height="390" role="img" aria-labelledby="dg-config-driven-etl-t dg-config-driven-etl-d"><title id="dg-config-driven-etl-t">Architecture of Config-Driven ETL Framework</title><desc id="dg-config-driven-etl-d">One YAML file per city describes the endpoint, auth, pagination and transforms. A config loader passes it to a shared connector that handles OAuth/JWT, pagination and retries, then a normalization step maps the data to a common shape for downstream pipelines.</desc><defs><marker id="ah-config-driven-etl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-head" d="M0 0 L10 5 L0 10 z"/></marker></defs><path class="dg-line" d="M180.0 302 C180.0 316 180.0 312 180.0 324" marker-end="url(#ah-config-driven-etl)"/><path class="dg-line" d="M180.0 222 C180.0 236 180.0 232 180.0 244" marker-end="url(#ah-config-driven-etl)"/><path class="dg-line" d="M180.0 142 C180.0 156 180.0 152 180.0 164" marker-end="url(#ah-config-driven-etl)"/><path class="dg-line" d="M296.7 62 C296.7 76 180.0 72 180.0 84" marker-end="url(#ah-config-driven-etl)"/><path class="dg-line" d="M180.0 62 C180.0 76 180.0 72 180.0 84" marker-end="url(#ah-config-driven-etl)"/><path class="dg-line" d="M63.3 62 C63.3 76 180.0 72 180.0 84" marker-end="url(#ah-config-driven-etl)"/><rect class="dg-box" x="10.0" y="10" width="106.7" height="50" rx="8"/><text class="dg-t" x="63.3" y="40" text-anchor="middle">city_a.yaml</text><rect class="dg-box" x="126.7" y="10" width="106.7" height="50" rx="8"/><text class="dg-t" x="180.0" y="40" text-anchor="middle">city_b.yaml</text><rect class="dg-box" x="243.3" y="10" width="106.7" height="50" rx="8"/><text class="dg-t" x="296.7" y="40" text-anchor="middle">… 100+</text><rect class="dg-box hl" x="10.0" y="90" width="340.0" height="50" rx="8"/><text class="dg-t" x="180.0" y="110" text-anchor="middle">Config loader</text><text class="dg-s" x="180.0" y="127" text-anchor="middle">endpoint · auth · pagination · transforms</text><rect class="dg-box" x="10.0" y="170" width="340.0" height="50" rx="8"/><text class="dg-t" x="180.0" y="190" text-anchor="middle">Shared connector</text><text class="dg-s" x="180.0" y="207" text-anchor="middle">OAuth/JWT · pagination · retries</text><rect class="dg-box" x="10.0" y="250" width="340.0" height="50" rx="8"/><text class="dg-t" x="180.0" y="270" text-anchor="middle">Schema normalization</text><text class="dg-s" x="180.0" y="287" text-anchor="middle">dynamic mapping to a common shape</text><rect class="dg-box" x="10.0" y="330" width="340.0" height="50" rx="8"/><text class="dg-t" x="180.0" y="350" text-anchor="middle">Normalized data</text><text class="dg-s" x="180.0" y="367" text-anchor="middle">for downstream pipelines</text></svg></div>
+        <figcaption>Simplified architecture. <!-- TODO: check the diagram matches the real system. --></figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="s-results"><h2 id="s-results">Results</h2>
+<ul>
+<li><strong>~70% reduction</strong> in source integration and onboarding effort.</li>
+<li>Faster rollout across 100+ cities with shared pipeline logic.</li>
+<li>Lower maintenance cost than city-specific scrapers.</li>
+</ul>
+<!-- TODO: say how the ~70% was measured (e.g. days per new source before vs after). -->
+    </section>
+    <section aria-labelledby="s-learned"><h2 id="s-learned">What I learned / what I'd do differently</h2>
+      <!-- TODO: write 2–4 honest points. Prompts: what failed first? What would you measure from day one next time? What would you change in the design? -->
+      <p class="todo-note">To be written.</p>
+    </section>
+    <section aria-labelledby="s-stack"><h2 id="s-stack">Tech stack</h2>
+      <ul class="tags" aria-label="Technologies"><li><span class="tag">Python</span></li><li><span class="tag">YAML</span></li><li><span class="tag">REST APIs</span></li><li><span class="tag">OAuth/JWT</span></li><li><span class="tag">Schema normalization</span></li></ul>
+    </section>
+    <section aria-labelledby="s-links"><h2 id="s-links">Links</h2>
+      <!-- TODO: add the public repo / demo link if one exists. Old site only linked to the GitHub profile. -->
+      <p class="links"><a href="https://github.com/dost0092">GitHub profile <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></p>
+    </section>
+    <nav class="next-prev" aria-label="More projects">
+      <a href="us-building-permits-pipeline.html">← US Building Permits Pipeline</a>
+      
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; <span data-year>2026</span> &middot; Built by Waqas Dost</p>
+    <p class="footer-links">
+      <a href="../assets/cv/Waqas_Dost_CV.pdf">CV (PDF)</a>
+      <a href="https://github.com/dost0092" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/waqas-dost-95443126b" rel="me">LinkedIn</a>
+      <a href="../freelance.html">Freelance work</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

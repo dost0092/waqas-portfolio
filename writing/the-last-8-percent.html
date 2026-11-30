@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The last 8%: what a 92%-accurate RAG system taught me about faithfulness · Waqas Dost</title>
+  <meta name="description" content="Draft essay on accuracy versus faithfulness in a retrieval-augmented zoning assistant.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://dost0092.github.io/waqas-portfolio/writing/the-last-8-percent.html">
+  <meta name="author" content="Waqas Dost">
+  <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1916" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Waqas Dost">
+  <meta property="og:title" content="The last 8%: what a 92%-accurate RAG system taught me about faithfulness · Waqas Dost">
+  <meta property="og:description" content="Draft essay on accuracy versus faithfulness in a retrieval-augmented zoning assistant.">
+  <meta property="og:url" content="https://dost0092.github.io/waqas-portfolio/writing/the-last-8-percent.html">
+  <meta property="og:image" content="https://dost0092.github.io/waqas-portfolio/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Waqas Dost, Data Engineer and AI Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The last 8%: what a 92%-accurate RAG system taught me about faithfulness · Waqas Dost">
+  <meta name="twitter:description" content="Draft essay on accuracy versus faithfulness in a retrieval-augmented zoning assistant.">
+  <meta name="twitter:image" content="https://dost0092.github.io/waqas-portfolio/assets/img/og-image.png">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add("js");
+      try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") d.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <nav class="wrap" aria-label="Primary">
+    <a class="brand" href="../">Waqas Dost</a>
+    <div class="nav-right">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../#work">Work</a></li>
+        <li><a href="../#research">Interests</a></li>
+        <li><a href="../#experience">Experience</a></li>
+        <li><a href="../#education">Education</a></li>
+        <li><a href="../#writing">Writing</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark theme" aria-pressed="false"><svg class="i-moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><svg class="i-sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+    </div>
+  </nav>
+</header>
+<main id="main" class="article">
+  <article class="wrap">
+    <p class="breadcrumb"><a href="../#writing">← Writing</a></p>
+    <header class="article-header">
+      <h1>The last 8%: what a 92%-accurate RAG system taught me about faithfulness</h1>
+      <p class="lede"><!-- TODO: one-sentence summary of the argument. -->Draft in progress.</p>
+      <dl class="fact-row"><div><dt>Status</dt><dd>Draft</dd></div><div><dt>Related</dt><dd><a href="../projects/ai-zoning-assistant.html">AI Zoning Assistant</a></dd></div></dl>
+      <!-- TODO: add <time datetime="YYYY-MM-DD"> publish date when published. -->
+    </header>
+    <section aria-labelledby="p1"><h2 id="p1">1. The system</h2>
+      <!-- TODO: Briefly describe the zoning assistant: what users ask, what gets retrieved, what the LLM sees. Link to the case study. -->
+      <p class="todo-note">Draft: to be written.</p>
+    </section>
+    <section aria-labelledby="p2"><h2 id="p2">2. What “92%” actually measured</h2>
+      <!-- TODO: How many queries? Who wrote them? How was an answer judged correct? What did the metric not capture? -->
+      <p class="todo-note">Draft: to be written.</p>
+    </section>
+    <section aria-labelledby="p3"><h2 id="p3">3. Where the last 8% went</h2>
+      <!-- TODO: Group the real failures you saw into categories, with one concrete (anonymised) example each. Only use cases you actually observed. -->
+      <p class="todo-note">Draft: to be written.</p>
+    </section>
+    <section aria-labelledby="p4"><h2 id="p4">4. Accuracy is not faithfulness</h2>
+      <!-- TODO: Explain the difference you found between an answer being correct and an answer being supported by the retrieved text. -->
+      <p class="todo-note">Draft: to be written.</p>
+    </section>
+    <section aria-labelledby="p5"><h2 id="p5">5. What I would measure next</h2>
+      <!-- TODO: Which metrics or evaluation set-ups would you add, and why? -->
+      <p class="todo-note">Draft: to be written.</p>
+    </section>
+    <section aria-labelledby="p6"><h2 id="p6">6. Open questions</h2>
+      <!-- TODO: The research questions this left you with, and where you want to take this work next. -->
+      <p class="todo-note">Draft: to be written.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; <span data-year>2026</span> &middot; Built by Waqas Dost</p>
+    <p class="footer-links">
+      <a href="../assets/cv/Waqas_Dost_CV.pdf">CV (PDF)</a>
+      <a href="https://github.com/dost0092" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/waqas-dost-95443126b" rel="me">LinkedIn</a>
+      <a href="../freelance.html">Freelance work</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

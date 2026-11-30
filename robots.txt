@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dost0092.github.io/waqas-portfolio/sitemap.xml
